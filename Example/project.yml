@@ -1,0 +1,70 @@
+name: HapticPlayground
+options:
+  bundleIdPrefix: io.github.halilozel1903
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+packages:
+  HapticKit:
+    path: ..
+targets:
+  HapticPlayground:
+    type: application
+    platform: iOS
+    sources:
+      - HapticPlayground
+      - Shared
+    dependencies:
+      - package: HapticKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.halilozel1903.HapticPlayground
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Haptic Playground
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+
+  HapticWatch:
+    # A standalone (watch-only) app: one application target built with the watchOS SDK, no iOS companion.
+    type: application
+    platform: watchOS
+    sources:
+      - HapticWatch
+      - Shared
+    dependencies:
+      - package: HapticKit
+    info:
+      path: HapticWatch-Info.plist
+      properties:
+        CFBundleDisplayName: Haptics
+        WKApplication: true
+        WKWatchOnly: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.halilozel1903.HapticWatch
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Haptics
+        INFOPLIST_KEY_WKWatchOnly: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "4"
+schemes:
+  HapticPlayground:
+    build:
+      targets:
+        HapticPlayground: all
+    run:
+      config: Debug
+  HapticWatch:
+    build:
+      targets:
+        HapticWatch: all
+    run:
+      config: Debug
