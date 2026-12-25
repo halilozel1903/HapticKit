@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/HapticKit/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/HapticKit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS-17%2B-000000?logo=apple" alt="iOS 17+">
   <img src="https://img.shields.io/badge/watchOS-10%2B-000000?logo=apple" alt="watchOS 10+">
   <img src="https://img.shields.io/badge/Core%20Haptics-%C2%B7%20WatchKit-B44DFF" alt="Core Haptics and WatchKit">
@@ -27,7 +27,7 @@ Button("Save") { saves += 1 }
 
 ## Screenshots
 
-Captured from the example apps on iOS 26 and watchOS 26 simulators by CI. You can't see a haptic in a screenshot, so the apps draw every pattern: taps are bars as tall as they are strong, rumbles are filled envelopes, and the color shows the sharpness, from soft (pink) to crisp (cyan).
+Captured from the example apps on iOS 27 and watchOS 27 simulators by CI. You can't see a haptic in a screenshot, so the apps draw every pattern: taps are bars as tall as they are strong, rumbles are filled envelopes, and the color shows the sharpness, from soft (pink) to crisp (cyan).
 
 | Pattern library | Heartbeat | Pattern builder |
 | :---: | :---: | :---: |
@@ -66,7 +66,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/HapticKit", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/HapticKit", from: "1.1.0")
 ]
 ```
 
@@ -274,7 +274,7 @@ Run the `HapticPlayground` scheme on an iPhone and the `HapticWatch` scheme on a
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+ (custom haptics need an iPhone 8 or later) and watchOS 10+
 
 ## Contributing
